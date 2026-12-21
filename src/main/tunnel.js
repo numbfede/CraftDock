@@ -469,6 +469,8 @@ function networkInfo() {
       if (a.internal) continue;
       const ip = a.address;
       const [o1, o2] = ip.split('.').map(Number);
+      // 169.254.x.x è l'indirizzo che Windows dà da solo a una scheda senza rete (es. Tailscale scollegato): nessuno lo raggiunge.
+      if (o1 === 169 && o2 === 254) continue;
       let kind = 'other';
       if (/tailscale/i.test(name) || (o1 === 100 && o2 >= 64 && o2 <= 127)) kind = 'tailscale';
       else if (/zerotier/i.test(name)) kind = 'zerotier';

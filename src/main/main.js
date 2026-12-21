@@ -93,6 +93,8 @@ const DEFAULT_PROPS = (opts) => ({
   'simulation-distance': '10',
   'spawn-protection': '0',
   'online-mode': opts.onlineMode === false ? 'false' : 'true',
+  // Esplicito: senza la riga, alcune versioni di Minecraft creano il server con la whitelist attiva e vuota, e gli amici vengono respinti.
+  'white-list': 'false',
   'enable-command-block': 'false',
 });
 
