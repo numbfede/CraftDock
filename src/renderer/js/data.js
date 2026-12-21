@@ -65,6 +65,22 @@ const PROPS = [
   { key: 'enable-query', label: t('Query (GameSpy4)'), type: 'bool', cat: 'net' },
   { key: 'broadcast-console-to-ops', label: t('Mostra output console agli operatori'), type: 'bool', cat: 'net' },
 ];
+
+// Valori di Minecraft quando la chiave manca da server.properties (server mai avviato o file vecchio):
+// la scheda Opzioni li mostra invece di campi vuoti o interruttori spenti.
+const MC_DEFAULTS = {
+  'max-players': '20', gamemode: 'survival', difficulty: 'easy', 'white-list': 'false', 'online-mode': 'true',
+  'allow-flight': 'false', 'force-gamemode': 'false', 'spawn-protection': '16', hardcore: 'false', pvp: 'true',
+  'allow-nether': 'true', 'spawn-monsters': 'true', 'spawn-animals': 'true', 'spawn-npcs': 'true',
+  'view-distance': '10', 'simulation-distance': '10', 'pause-when-empty-seconds': '60',
+  'entity-broadcast-range-percentage': '100', 'sync-chunk-writes': 'true', 'max-tick-time': '60000',
+  'network-compression-threshold': '256', 'player-idle-timeout': '0', 'op-permission-level': '4',
+  'enable-command-block': 'false', 'level-type': 'minecraft:normal', 'generate-structures': 'true',
+  'max-world-size': '29999984', 'require-resource-pack': 'false', 'server-port': '25565', 'enable-status': 'true',
+  'hide-online-players': 'false', 'enforce-secure-profile': 'true', 'enforce-whitelist': 'false',
+  'prevent-proxy-connections': 'false', 'log-ips': 'true',
+};
+PROPS.forEach((p) => { if (p.key in MC_DEFAULTS) p.def = MC_DEFAULTS[p.key]; });
 const HIDDEN_PROPS = ['level-name'];
 
 /**

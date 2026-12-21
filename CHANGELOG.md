@@ -3,6 +3,24 @@
 Ogni versione ha le note in italiano e in inglese. Il workflow Release usa la sezione della
 versione in `package.json` come testo della release su GitHub, e il sito la mostra nella pagina Novità.
 
+## 1.3.2 (non ancora pubblicata)
+
+### Italiano
+- **Indirizzo per gli amici solo se funziona.** Con il tunnel playit spento l'indirizzo resta visibile ma grigio, con "tunnel spento" e il pulsante per avviarlo.
+- **Whitelist spenta alla creazione.** Alcune versioni di Minecraft creavano il server con la whitelist attiva e vuota: gli amici venivano respinti.
+- **Opzioni con i valori di Minecraft.** Le chiavi che non sono ancora in server.properties mostrano il valore predefinito invece di un campo vuoto; la Panoramica mostra subito il massimo dei giocatori.
+- Il nome proposto per un nuovo server non è mai già usato.
+- Tailscale: niente più indirizzi 169.254.x.x di schede scollegate.
+- Corretta l'etichetta "Livello permessi operatori" che finiva sotto il menu.
+
+### English
+- **Friends address only when it works.** With the playit tunnel off the address stays visible but greyed out, marked "tunnel off", with a button to start it.
+- **Whitelist off on new servers.** Some Minecraft versions created the server with an active, empty whitelist, so friends were turned away.
+- **Options show Minecraft's defaults.** Keys not yet in server.properties show their default instead of an empty field; Overview shows the player limit right away.
+- The name suggested for a new server is never already taken.
+- Tailscale: no more 169.254.x.x addresses from disconnected adapters.
+- Fixed the "Operator permission level" label running under its menu.
+
 ## 1.3.1 (2026-11-01)
 
 ### Italiano

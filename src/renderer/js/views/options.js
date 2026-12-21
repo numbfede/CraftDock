@@ -59,7 +59,7 @@ function renderOptions(body, s) {
     const cur = changed ? pending[def.key] : value;
     const keyLine = h('span', `${def.key}=${def.type === 'password' && cur ? '••••' : cur ?? ''}`);
     const set = (v) => {
-      if (String(v) === String(props[def.key] ?? '')) delete pending[def.key]; else pending[def.key] = String(v);
+      if (String(v) === String(props[def.key] ?? def.def ?? '')) delete pending[def.key]; else pending[def.key] = String(v);
       keyLine.textContent = `${def.key}=${def.type === 'password' && v ? '••••' : v}`;
       el.classList.toggle('changed', Object.prototype.hasOwnProperty.call(pending, def.key));
       updateBar();
@@ -91,7 +91,7 @@ function renderOptions(body, s) {
     const q = search.toLowerCase();
     const match = (def) => (cat === 'all' || def.cat === cat) && (!q || def.label.toLowerCase().includes(q) || def.key.includes(q));
     const defs = PROPS.filter((d) => (!d.ifPresent || d.key in props) && match(d));
-    defs.forEach((d) => grid.appendChild(card(d, props[d.key] ?? (d.type === 'bool' ? 'false' : ''))));
+    defs.forEach((d) => grid.appendChild(card(d, props[d.key] ?? d.def ?? (d.type === 'bool' ? 'false' : ''))));
     if (!defs.length) grid.appendChild(h('.muted', t('Nessuna opzione corrisponde.')));
     const known = new Set(PROPS.map((p) => p.key).concat(HIDDEN_PROPS));
     const extra = Object.keys(props).filter((k) => !known.has(k) && (!q || k.includes(q))).sort();

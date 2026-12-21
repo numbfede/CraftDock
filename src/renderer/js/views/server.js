@@ -180,7 +180,7 @@ async function startServer(s) {
 function renderOverview(body, s) {
   const st = s.state || {};
   const props = App.props.get(s.id) || {};
-  const maxPlayers = props['max-players'] || '?';
+  let maxPlayers = props['max-players'] || '…';
   const statusV = h('.v', STATUS_LABEL[serverStatus(s)]);
   const uptime = h('.small.muted', st.startedAt && isUp(s) ? t('da ') + fmtDuration(Date.now() - st.startedAt) : '–');
   const playersV = h('.v', `${(st.players || []).length} / ${maxPlayers}`);
@@ -236,6 +236,8 @@ function renderOverview(body, s) {
     drawCharts();
   };
   App.hooks.onPlayers = (list) => { drawPlayers(list); playersV.textContent = `${list.length} / ${maxPlayers}`; };
+  // La prima apertura arriva prima che server.properties sia letto: aggiorna il massimo appena c'è.
+  if (!props['max-players']) api('props:get', s.id).then((p) => { if (p) { maxPlayers = p['max-players'] || MC_DEFAULTS['max-players']; playersV.textContent = `${(st.players || []).length} / ${maxPlayers}`; } }).catch(() => {});
   App.hooks.onLog = debounce(drawLog, 150);
 }
 

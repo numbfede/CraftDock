@@ -274,7 +274,7 @@ input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.15); }
 .num .steps button { flex: 1; width: 28px; border: none; background: transparent; cursor: pointer; font-size: 12px; line-height: 1; color: var(--paper-3); padding: 0 4px 0 0; transition: background .3s var(--ease), color .3s var(--ease); }
 .num .steps button:hover { background: var(--ink-5); color: var(--paper); }
 .num .steps button + button { border-top: 1px solid var(--hair); }
-.prop-main select.mc-select { width: auto; flex: none; }
+.prop-main select.mc-select { width: auto; flex: none; max-width: 52%; min-width: 0; text-overflow: ellipsis; }
 select.mc-select { height: 34px; min-width: 170px; font-weight: 500; background-color: var(--ink); }
 
 /* ---------- Pannello opzioni (server.properties), struttura Aternos ---------- */
@@ -288,7 +288,7 @@ select.mc-select { height: 34px; min-width: 170px; font-weight: 500; background-
 .prop-card:hover { box-shadow: 0 0 0 1px var(--hair-3), var(--hi); }
 .prop-card.wide { grid-column: 1 / -1; }
 .prop-main { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 10px 10px 16px; }
-.prop-main .plabel { font-weight: 550; font-size: 14px; letter-spacing: -.01em; flex: 1; min-width: 0; display: flex; align-items: center; gap: 7px; }
+.prop-main .plabel { font-weight: 550; font-size: 14px; line-height: 1.25; letter-spacing: -.01em; flex: 1; min-width: 96px; display: flex; align-items: center; gap: 7px; }
 .prop-main .plabel .help { width: 17px; height: 17px; border-radius: 50%; background: rgba(243, 239, 231, .08); color: var(--paper-3); font-size: 10.5px; font-weight: 600; display: inline-grid; place-items: center; cursor: help; flex: none; }
 .prop-main .ptext { flex: 1.4; height: 34px; background: var(--ink); border: none; border-radius: var(--pill); padding: 0 14px; outline: none; user-select: text; min-width: 0; color: var(--paper); box-shadow: inset 0 0 0 1px var(--hair-2), inset 0 1px 3px rgba(0, 0, 0, .45); transition: box-shadow .35s var(--ease); }
 .prop-main .ptext:focus { box-shadow: inset 0 0 0 1px var(--accent-line), 0 0 0 4px rgba(91, 209, 111, .1); }
