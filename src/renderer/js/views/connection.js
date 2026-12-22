@@ -88,7 +88,11 @@ function renderConnection(main) {
         h('.li-icon', typeGlyph(s.type)),
         h('.li-main',
           h('.li-title', s.name, h('span.tag', t('porta {port}', { port: s.port })), tun && tun.disabled ? h('span.tag.red', tun.disabled) : null),
-          h('.li-sub', addr ? h('code.selectable', addr) : (tun ? t('Indirizzo in assegnazione…') : t('Nessun tunnel per questo server')))),
+          h('.li-sub', addr ? h('code.selectable', addr)
+            : tun ? t('Indirizzo in assegnazione…')
+            // Con l'agente spento playit non dice quali tunnel esistono: si mostra l'ultimo indirizzo noto.
+            : !up && s.publicAddress ? h('span', h('code.selectable', s.publicAddress), ' · ', t('tunnel spento'))
+            : t('Nessun tunnel per questo server'))),
         addr && MODDED.includes(s.type) ? btn(t('Mod per gli amici'), { cls: 'sm ghost', icon: 'share', title: t('Chi entra deve avere le stesse mod del server'), onclick: () => friendsPackModal(s) }) : null,
         addr ? btn('', { cls: 'sm ghost icon', icon: 'copy', title: t('Copia'), onclick: () => copyText(addr) }) : null,
         !tun ? btn(t('Crea indirizzo'), { cls: 'sm blue', icon: 'globe', onclick: async () => {

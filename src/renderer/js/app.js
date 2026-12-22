@@ -127,7 +127,14 @@ function wireEvents() {
   });
   window.craftdock.on('backups:changed', (id) => { if (id === App.selectedId && App.hooks.onBackups) App.hooks.onBackups(); });
   window.craftdock.on('tunnel:log', (l) => App.hooks.tunnelLog && App.hooks.tunnelLog(l));
-  window.craftdock.on('tunnel:status', (st) => { App.tunnelStatus = st; renderSidebar(); if (App.hooks.tunnelStatus) App.hooks.tunnelStatus(st); });
+  window.craftdock.on('tunnel:status', (st) => {
+    App.tunnelStatus = st;
+    renderSidebar();
+    if (App.hooks.tunnelStatus) App.hooks.tunnelStatus(st);
+    // La barra indirizzi del server mostra se il tunnel è spento: va ridisegnata quando cambia stato.
+    const bar = document.querySelector('.address-bar');
+    if (bar && App.view === 'server' && typeof renderAddressBar === 'function' && currentServer()) bar.replaceWith(renderAddressBar(currentServer()));
+  });
   window.craftdock.on('tunnel:claim', (claim) => {
     if (App.hooks.tunnelClaim) App.hooks.tunnelClaim(claim);
     else if (claim && claim.state === 'waiting-visit') toast(t('playit.gg: conferma il collegamento nella pagina che si è aperta nel browser'), 'info', 8000);

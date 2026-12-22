@@ -137,7 +137,11 @@ function difficultyOptions(selected = 'normal') {
 }
 
 function drawNew(m) {
-  const name = h('input.input', { value: t('Il mio server'), maxlength: 40 });
+  // Nome proposto diverso da quelli già usati, così non nascono due server con lo stesso nome (e cartelle "-2").
+  const taken = new Set((App.servers || []).map((x) => String(x.name).trim().toLowerCase()));
+  let suggested = t('Il mio server');
+  for (let i = 2; taken.has(suggested.toLowerCase()); i++) suggested = `${t('Il mio server')} ${i}`;
+  const name = h('input.input', { value: suggested, maxlength: 40 });
   const picker = versionPicker({ type: 'fabric' });
   const ram = ramField(App.info.config.defaultRamMb);
   const difficulty = h('select.input', difficultyOptions());

@@ -79,7 +79,10 @@ function renderHome(main) {
 }
 
 function publicAddressFor(s) {
-  return s.publicAddress || (App.info.config.playit && App.info.config.playit.publicAddress) || '';
+  if (s.publicAddress) return s.publicAddress;
+  // L'indirizzo globale (vecchie versioni) vale solo se c'è un server solo: con più server non si sa di chi è.
+  const legacy = App.info.config.playit && App.info.config.playit.publicAddress;
+  return legacy && App.servers.length === 1 ? legacy : '';
 }
 
 function renderServerPage(main) {
@@ -130,8 +133,16 @@ function renderAddressBar(s) {
   const chip = (lbl, addr, main) => h('.row', { style: { gap: '8px' } }, h('div', h('.lbl', lbl), h('.addr', { style: main ? {} : { fontSize: '13px', color: 'var(--text-2)' } }, addr)), btn('', { cls: 'ghost sm icon', icon: 'copy', title: t('Copia'), onclick: () => copyText(addr) }));
   const port = Number(s.port) || 25565;
   const withPort = (ip) => (port === 25565 ? ip : `${ip}:${port}`);
+  // Con il tunnel spento l'indirizzo esiste ma non porta da nessuna parte: lo si dice e si offre di avviarlo.
+  const tunnelOff = pub && App.tunnelStatus !== 'running' && App.tunnelStatus !== 'starting';
+  const pubChip = !pub ? null : tunnelOff
+    ? h('div', h('.lbl', t('Indirizzo per gli amici'), ' ', h('span.tag.red', t('tunnel spento'))),
+      h('.row', { style: { gap: '8px', marginTop: '4px' } },
+        h('.addr', { style: { opacity: 0.55 } }, pub),
+        btn(t('Avvia tunnel'), { cls: 'sm blue', icon: 'play', title: t('Finché il tunnel è spento gli amici non possono entrare da questo indirizzo'), onclick: () => run(() => api('tunnel:start'), t('Tunnel avviato: ora gli amici possono entrare')) })))
+    : chip(t('Indirizzo per gli amici'), pub, true);
   return h('.address-bar',
-    pub ? chip(t('Indirizzo per gli amici'), pub, true) : h('div', h('.lbl', t('Indirizzo per gli amici')),
+    pub ? pubChip : h('div', h('.lbl', t('Indirizzo per gli amici')),
       h('.row', { style: { gap: '8px', marginTop: '4px' } },
         btn(t('Crea indirizzo pubblico'), { cls: 'sm blue', icon: 'globe', title: t('Collega playit.gg (se serve) e crea un tunnel per questo server, senza port forwarding'), onclick: async () => {
           if (await run(() => api('tunnel:ensureForServer', s.id), t('Indirizzo pubblico pronto: copialo e mandalo agli amici'))) { await refreshServers(); renderMain(); }
@@ -169,7 +180,7 @@ async function startServer(s) {
 function renderOverview(body, s) {
   const st = s.state || {};
   const props = App.props.get(s.id) || {};
-  const maxPlayers = props['max-players'] || '?';
+  let maxPlayers = props['max-players'] || '…';
   const statusV = h('.v', STATUS_LABEL[serverStatus(s)]);
   const uptime = h('.small.muted', st.startedAt && isUp(s) ? t('da ') + fmtDuration(Date.now() - st.startedAt) : '–');
   const playersV = h('.v', `${(st.players || []).length} / ${maxPlayers}`);
@@ -225,6 +236,8 @@ function renderOverview(body, s) {
     drawCharts();
   };
   App.hooks.onPlayers = (list) => { drawPlayers(list); playersV.textContent = `${list.length} / ${maxPlayers}`; };
+  // La prima apertura arriva prima che server.properties sia letto: aggiorna il massimo appena c'è.
+  if (!props['max-players']) api('props:get', s.id).then((p) => { if (p) { maxPlayers = p['max-players'] || MC_DEFAULTS['max-players']; playersV.textContent = `${(st.players || []).length} / ${maxPlayers}`; } }).catch(() => {});
   App.hooks.onLog = debounce(drawLog, 150);
 }
 
